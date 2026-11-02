@@ -1,0 +1,12 @@
+from pydantic import Field, BaseModel
+from pydantic_settings import BaseSettings
+
+class POstGreSQLSettings(BaseSettings):
+    
+    database_url: str = Field(default="postgresql://rag_user:rag_password@localhost:5432/rag_db", description="PostgreSQL database URL")
+    echo_sql: bool = Field(default=False, description="enable SQL query logging")
+    pool_size: int = Field(default=20, description="db connection poo; size")
+    max_overflow: int = Field(default=0, description="max pool overflow")
+    
+    class Config:
+        env_prefix = "POSTGRES_"
