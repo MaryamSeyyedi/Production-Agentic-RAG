@@ -29,15 +29,9 @@ Implementation of a reasearch assistant syatem that automatically fetches academ
 | UI  | Gradio  |
 
 
-## Metrics
+## Project Overview
 
-| Metric  | Description |
-| ------------- | ------------- |
-| rag_request_count_total  | total number of processed queries  |
-| rag_active_sessions  | Number of active chat sessions  |
-| rag_response_time_seconds  | Response time per request (Histogram)  |
-| rag_user_feedback_total  | Number of Positive/Negative feedbacks  |
-
+![Project Overview](image-1.png)
 
 ## Setup
 
@@ -51,9 +45,11 @@ Implementation of a reasearch assistant syatem that automatically fetches academ
 
 ### Installation
 
-Create Conda environment, install requirements, formet code:
+Create Conda environment, install requirements:
 ```
-
+python -m venv .venv
+source .venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
 ### Start Services
@@ -61,31 +57,43 @@ Create Conda environment, install requirements, formet code:
 Start services using Docker Compose:
 
 ```
-docker-compose up
+docker compose up --build -d
+curl http://localhost:8000/api/v1/health
 ```
 
 | Service  | Port | Dashboard |
 | ------------- | ------------- | ------------- |
-| Chat Interface   | 7861  | [http://localhost:7861](http://localhost:7861)
+| Gradio Chat Interface   | 7861  | [http://localhost:7861](http://localhost:7861)
 | OpenSearch Dashboard   | 5601  | [http://localhost:5601](http://localhost:5601)
 | Airflow Dashboard   | 8080  | [http://localhost:8080](http://localhost:8080)
 | Langfuse Dashboard   | 3000  | [http://localhost:3000](http://localhost:3000)
 
 
-![Project Overview](image-1.png)
+### API Endpoints
+
+| Endpoint  | Method | Description |
+| ------------- | ------------- | ------------- |
+| /health   | GET  | Service health check
+| /api/v1/papers   | GET  | List stored papers
+| /health   | GET  | Get specific paper
+| /health   | POST  | BM25 keyword search
+| /health   | POST  | Hybrid search (BM25 + Vector)	
 
 
-### Run App
+### Available Commands
 
-Run Streamlit app:
-
-```
-streamlit run main.py --server.address=0.0.0.0
-```
- Now, you can access your app using: [http://localhost:8501](http://localhost:8501) 
-
-
-
-
-### Workflow
+| Command | Description |
+|---------|-------------|
+| `make start` | Start all services |
+| `make stop` | Stop all services |
+| `make restart` | Restart all services |
+| `make status` | Show service status |
+| `make logs` | Show service logs |
+| `make health` | Check all services health |
+| `make setup` | Install Python dependencies |
+| `make format` | Format code |
+| `make lint` | Lint and type check |
+| `make test` | Run tests |
+| `make test-cov` | Run tests with coverage |
+| `make clean` | Clean up everything |
 
