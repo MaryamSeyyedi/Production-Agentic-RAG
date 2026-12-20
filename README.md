@@ -9,6 +9,7 @@ Implementation of a reasearch assistant syatem that automatically fetches academ
 * Memory to save metadata
 * Rate limit and retry logic
 * Guardrail implementation
+* Observability
     
 ## Technology Stack
 
